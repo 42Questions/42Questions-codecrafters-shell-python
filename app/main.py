@@ -8,11 +8,11 @@ class ShellCommand(ABC):
         pass
 
 class Echo(ShellCommand):
-    def execute(self, args: list) -> None:
+    def execute(self, args: list, **kwargs) -> None:
         sys.stdout.write(" ".join(args[1:]) + "\n")
 
 class BuiltIn(ShellCommand):
-    def execute(self, args: list) -> None:
+    def execute(self, args: list, **kwargs) -> None:
         built_in_commands:set = {"echo", "exit", "type"}
         if args[1] in built_in_commands:
             sys.stdout.write(f"{args[1]} is a shell builtin\n")
