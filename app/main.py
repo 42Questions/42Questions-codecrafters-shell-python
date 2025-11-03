@@ -8,7 +8,7 @@ def main():
         command = input()
         if "exit" in command:
             run = False
-            sys.stdout.write(f"{command}")
+            return 0
         else:
             sys.stdout.write(f"{command}: command not found\n")
 
