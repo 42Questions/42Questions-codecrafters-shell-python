@@ -23,7 +23,7 @@ COMMANDS = {"echo":Echo, "type":BuiltIn}
 
 def main():
     running = True
-    path = os.pathsep(os.getenv("PATH",""))
+    paths:list[str] = os.getenv("PATH","").split(os.pathsep)
     while running:
         sys.stdout.write("$ ")
         command = input()
