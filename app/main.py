@@ -10,9 +10,11 @@ class ShellCommand(ABC):
         self._args = args or []
         self._kwargs = kwargs or {}
 
+    @property
     def args(self) -> list:
         return self._args
-    
+
+    @property
     def kwargs(self) -> dict:
         return self._kwargs
 
