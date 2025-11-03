@@ -25,7 +25,7 @@ class ShellCommand(ABC):
     
     @property
     def command_kwargs(self) -> CommandKwargs:
-        return self.command_kwargs
+        return self._command_kwargs
 
     @abstractmethod
     def execute(self) -> ReturnCode:
