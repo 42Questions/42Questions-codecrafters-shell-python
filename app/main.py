@@ -32,7 +32,7 @@ def main():
             return 0
         try:
             kwargs = {"path":paths}
-            command: ShellCommand =COMMANDS[command_list[0]]
+            command: ShellCommand =COMMANDS[command_list[0]]()
             command.execute(command_list)
         except KeyError:
             sys.stdout.write(f"{command_list[0]}: not found\n")
