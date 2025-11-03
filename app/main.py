@@ -31,7 +31,7 @@ def main():
         if command_list[0] == "exit":
             return 0
         try:
-            kwargs = {"path":path}
+            kwargs = {"paths":paths}
             COMMANDS[command_list[0]].execute(command_list, **kwargs)
         except KeyError:
             sys.stdout.write(f"{command_list[0]}: not found\n")
