@@ -1,18 +1,29 @@
+import os
 import sys
+from abc import ABC, abstractmethod
 
-def echo(args: list) -> str:
-    sys.stdout.write(" ".join(args[1:]) + "\n")
+class ShellCommand(ABC):
+    @abstractmethod
+    def execute(self, args, **kwargs) -> None:
+        pass
 
-def built_in(args: list) -> str:
-    built_in_commands:set = {"echo", "exit", "type"}
-    if args[1] in built_in_commands:
-        return sys.stdout.write(f"{args[1]} is a shell builtin\n")
-    return sys.stdout.write(f"{args[1]}: not found\n")
+class Echo(ShellCommand):
+    def execute(self, args: list) -> None:
+        sys.stdout.write(" ".join(args[1:]) + "\n")
 
-COMMANDS = {"echo":echo, "type":built_in}
+class BuiltIn(ShellCommand):
+    def execute(self, args: list) -> None:
+        built_in_commands:set = {"echo", "exit", "type"}
+        if args[1] in built_in_commands:
+            sys.stdout.write(f"{args[1]} is a shell builtin\n")
+        else:
+            sys.stdout.write(f"{args[1]}: not found\n")
+
+COMMANDS = {"echo":Echo, "type":BuiltIn}
 
 def main():
     running = True
+    path = os.pathsep(os.getenv("PATH",""))
     while running:
         sys.stdout.write("$ ")
         command = input()
@@ -20,7 +31,8 @@ def main():
         if command_list[0] == "exit":
             return 0
         try:
-            COMMANDS[command_list[0]](command_list)
+            kwargs = {"path":path}
+            COMMANDS[command_list[0]].execute(command_list, **kwargs)
         except KeyError:
             sys.stdout.write(f"{command_list[0]}: not found\n")
             pass
