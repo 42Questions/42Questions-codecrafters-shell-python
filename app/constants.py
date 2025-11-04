@@ -1,8 +1,17 @@
-from enum import Enum
+from enum import Enum, StrEnum
 from typing import Final
 
-EXIT_COMMAND: Final[str] = "exit"
-BUILT_IN_COMMANDS: Final[set[str]] = {"echo", EXIT_COMMAND, "type"}
+class Commands(StrEnum):
+    ECHO = "echo"
+    TYPE = "type"
+    PWD = "pwd"
+    EXIT = "exit"
+
+BUILT_IN_COMMANDS: Final[set[str]] = {
+    Commands.ECHO.value,
+    Commands.EXIT.value,
+    Commands.TYPE.value,
+    Commands.PWD.value}
 
 class ReturnCode(Enum):
     SUCCESS = 0

@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import Final
+import os
 import sys
 
 from .utils import CommandKwargs, find_executable
@@ -42,4 +43,9 @@ class BuiltIn(ShellCommand):
                 sys.stdout.write(f"{self.args[1]} is {executable_path}\n")
                 return ReturnCode.SUCCESS
         sys.stdout.write(f"{self.args[1]}: not found\n")
+        return ReturnCode.SUCCESS
+    
+class PWD(ShellCommand):
+    def execute(self) -> ReturnCode:
+        sys.stdout.write(os.getcwd() + "\n")
         return ReturnCode.SUCCESS
