@@ -22,17 +22,31 @@ def execute_user_command(args: list[str], command_kwargs: CommandKwargs) -> Retu
         return ReturnCode.FAILURE
 
 def split_input(input_str: str) -> list[str]:
-    pattern = r"'([^']*)'|\"([^\"]*)\"|(\S+)"
-    matches = re.findall(pattern, input_str)
-    result = []
-    for single_quote, double_quote, no_quote in matches:
-        if single_quote:
-            result.append(single_quote)
-        elif double_quote:
-            result.append(double_quote)
-        elif no_quote:
-            result.append(no_quote)
-    return result
+    # Remove empty quotes
+    input_str = re.sub(r"(?:''|\"\")+", "", input_str)
+
+    # Concatenate adjacent quoted/unquoted pieces into single arguments
+    # An argument is one or more adjacent pieces: single-quoted, double-quoted, or unquoted.
+    arg_pattern = r"(?:'[^']*'|\"[^\"]*\"|\S)+"
+    part_pattern = r"'([^']*)'|\"([^\"]*)\"|(\S+)"
+    raw_args = re.findall(arg_pattern, input_str)
+
+    result: list[str] = []
+    for raw in raw_args:
+        parts = re.findall(part_pattern, raw)
+        pieces: list[str] = []
+        for single_q, double_q, unq in parts:
+            if single_q:
+                pieces.append(single_q)
+            elif double_q:
+                pieces.append(double_q)
+            elif unq:
+                pieces.append(unq)
+        combined = "".join(pieces)
+        if combined != "":
+            result.append(combined)
+
+    return result if result else [""]
 
 def main():
     running = True
