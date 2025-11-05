@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Final
 import os
+import re
 import sys
 
 from .utils import CommandKwargs, find_executable

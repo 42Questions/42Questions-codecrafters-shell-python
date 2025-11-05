@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 from typing import Final
 import subprocess
@@ -20,11 +21,24 @@ def execute_user_command(args: list[str], command_kwargs: CommandKwargs) -> Retu
         sys.stdout.write(f"Error executing command: {e}\n")
         return ReturnCode.FAILURE
 
+def split_input(input_str: str) -> list[str]:
+    pattern = r"'([^']*)'|\"([^\"]*)\"|(\S+)"
+    matches = re.findall(pattern, input_str)
+    result = []
+    for single_quote, double_quote, no_quote in matches:
+        if single_quote:
+            result.append(single_quote)
+        elif double_quote:
+            result.append(double_quote)
+        elif no_quote:
+            result.append(no_quote)
+    return result
+
 def main():
     running = True
     while running:
         sys.stdout.write("$ ")
-        args: Final[list[str]] = input().split(" ")
+        args: Final[list[str]] = split_input(input())
         if args[0] == Commands.EXIT.value:
             return 0
         paths: Final[list[str]] = os.getenv("PATH","").split(os.pathsep)
