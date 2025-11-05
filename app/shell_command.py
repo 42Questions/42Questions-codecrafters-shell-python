@@ -49,3 +49,12 @@ class PWD(ShellCommand):
     def execute(self) -> ReturnCode:
         sys.stdout.write(os.getcwd() + "\n")
         return ReturnCode.SUCCESS
+    
+class CD(ShellCommand):
+    def execute(self) -> ReturnCode:
+        try:
+            os.chdir(self.args[1])
+        except FileNotFoundError:
+            sys.stderr.write(f"cd: {self.args[1]}: No such file or directory\n")
+            return ReturnCode.FAILURE
+        return ReturnCode.SUCCESS
