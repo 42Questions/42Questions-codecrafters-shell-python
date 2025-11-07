@@ -5,7 +5,7 @@ from typing import Final
 import subprocess
 
 from .shell_command import ShellCommand
-from .utils import CommandKwargs, find_executable
+from .utils import CommandKwargs, find_executable, split_input
 from .constants import Commands, ReturnCode
 from .config import COMMANDS
 
@@ -20,33 +20,6 @@ def execute_user_command(args: list[str], command_kwargs: CommandKwargs) -> Retu
     except Exception as e:
         sys.stdout.write(f"Error executing command: {e}\n")
         return ReturnCode.FAILURE
-
-def split_input(input_str: str) -> list[str]:
-    # Remove empty quotes
-    input_str = re.sub(r"(?:''|\"\")+", "", input_str)
-
-    # Concatenate adjacent quoted/unquoted pieces into single arguments
-    # An argument is one or more adjacent pieces: single-quoted, double-quoted, or unquoted.
-    arg_pattern = r"(?:'[^']*'|\"[^\"]*\"|\S)+"
-    part_pattern = r"'([^']*)'|\"([^\"]*)\"|(\S+)"
-    raw_args = re.findall(arg_pattern, input_str)
-
-    result: list[str] = []
-    for raw in raw_args:
-        parts = re.findall(part_pattern, raw)
-        pieces: list[str] = []
-        for single_q, double_q, unq in parts:
-            if single_q:
-                pieces.append(single_q)
-            elif double_q:
-                pieces.append(double_q)
-            elif unq:
-                pieces.append(unq)
-        combined = "".join(pieces)
-        if combined != "":
-            result.append(combined)
-
-    return result if result else [""]
 
 def main():
     running = True
